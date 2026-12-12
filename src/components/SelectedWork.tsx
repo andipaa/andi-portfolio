@@ -78,7 +78,7 @@ export default function SelectedWork({ projects }: { projects?: Project[] }) {
             </h2>
           </div>
           <p className="rounded-full bg-[var(--pill-bg)] px-4 py-2.5 font-mono text-xs font-bold text-[var(--pill-ink)]">
-            halaman {safePage + 1} / {pageCount} · maks {PAGE_SIZE} produk
+            halaman {safePage + 1} / {pageCount}
           </p>
         </div>
         </Reveal>
