@@ -422,7 +422,7 @@ export default function AdminPage() {
       theme === "lebaran" || theme === "adha" ? "🌙 " :
       theme === "valentine" ? "💗 " :
       theme === "agustus" ? "🇮🇩 " :
-      theme === "halloween" ? "🎃 " :
+      theme === "halloween" ? "🎃 " : theme === "f1" ? "🏁 " :
       theme === "spring" ? "🌸 " :
       theme === "summer" ? "☀️ " :
       theme === "autumn" ? "🍂 " :
@@ -832,7 +832,7 @@ export default function AdminPage() {
               PANEL EDIT {theme !== "default" ? `· TEMA ${theme.toUpperCase()}` : ""}
             </p>
             <h1 className="font-display text-5xl font-extrabold uppercase leading-none">
-              {theme === "natal" ? "🎄 " : theme === "ramadan" ? "☾ " : theme === "lebaran" || theme === "adha" ? "🌙 " : theme === "valentine" ? "💗 " : theme === "agustus" ? "🇮🇩 " : theme === "halloween" ? "🎃 " : theme === "spring" ? "🌸 " : theme === "summer" ? "☀️ " : theme === "autumn" ? "🍂 " : theme === "winter" ? "❄️ " : ""}Andi_
+              {theme === "natal" ? "🎄 " : theme === "ramadan" ? "☾ " : theme === "lebaran" || theme === "adha" ? "🌙 " : theme === "valentine" ? "💗 " : theme === "agustus" ? "🇮🇩 " : theme === "halloween" ? "🎃 " : theme === "spring" ? "🌸 " : theme === "summer" ? "☀️ " : theme === "autumn" ? "🍂 " : theme === "winter" ? "❄️ " : theme === "f1" ? "🏁 " : ""}Andi_
             </h1>
           </div>
           <div className="flex items-center gap-2">
@@ -1600,7 +1600,7 @@ export default function AdminPage() {
                     Jadwal berlapis, event menang atas musim: Natal 20–26 Des · Ramadan · Lebaran
                     1–3 Syawal · Idul Adha 10–13 Zulhijah · Valentine 13–14 Feb · 17 Agustus
                     10–17 Agu · Halloween 30–31 Okt · musim Spring Mar–Mei,
-                    Summer Jun–Agu, Autumn Sep–Nov, Winter Des–Feb (Natal tetap menang 20–26 Des). Berikutnya:
+                    Summer Jun–Agu, Autumn Sep–Nov, Winter Des–Feb (Natal tetap menang 20–26 Des). Tema F1 manual saja, tidak ikut jadwal otomatis — nyalakan sendiri pas weekend balapan. Berikutnya:
                     tema {clock ? THEME_LABELS[clock.nextTheme] : "…"}{" "}
                     mulai {clock ? formatJakartaDate(clock.nextDate) : "…"} (menurut kalender Hijriah,
                     bisa beda sehari dari ketetapan pemerintah).
@@ -1699,6 +1699,13 @@ export default function AdminPage() {
                         title: "❄️ Winter",
                         desc: "Biru es + salju. Musim Des–Feb.",
                         preview: "bg-[linear-gradient(180deg,#082f49,#0c4a6e)] text-[#e0f2fe]",
+                      },
+                      {
+                        name: "f1" as ThemeSetting,
+                        previewOf: "f1" as ThemeName,
+                        title: "🏁 F1",
+                        desc: "Hitam karbon + merah F1 + bendera finis. Manual saja, buat weekend balapan.",
+                        preview: "bg-[linear-gradient(135deg,#0b0b0f_55%,#e10600)] text-white",
                       },
                     ]
                   ).map((option) => (

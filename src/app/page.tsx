@@ -21,6 +21,7 @@ const TITLE_ICONS: Record<string, string> = {
   summer: "☀️ ",
   autumn: "🍂 ",
   winter: "❄️ ",
+  f1: "🏁 ",
 };
 
 // Data Supabase dibaca segar tiap kunjungan (blocking route, disengaja).
@@ -66,6 +67,7 @@ const ORNAMENTS: Record<string, { glyphs: string[]; colors: string[]; big?: stri
   summer: { glyphs: ["☀", "✦"], colors: ["#f59e0b", "#facc15", "#38bdf8"], big: "☀", bigColor: "#f59e0b" },
   autumn: { glyphs: ["🍂", "🍁"], colors: ["#fb923c", "#fbbf24", "#ea580c"] },
   winter: { glyphs: ["❄", "✦"], colors: ["#ffffff", "#bae6fd", "#e0f2fe"] },
+  f1: { glyphs: ["🏁", "▬"], colors: ["#e10600", "#ffffff", "#fca5a5"], big: "🏁", bigColor: "#e10600" },
 };
 
 function socialIcon(platform: string) {

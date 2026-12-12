@@ -10,7 +10,8 @@ export type ThemeName =
   | "spring"
   | "summer"
   | "autumn"
-  | "winter";
+  | "winter"
+  | "f1";
 export type ThemeSetting = ThemeName | "auto";
 export type BadgeTexts = Record<ThemeName, string>;
 
@@ -27,6 +28,7 @@ export const DEFAULT_BADGE_TEXTS: BadgeTexts = {
   summer: "☀️ Summer Season",
   autumn: "🍂 Autumn Season",
   winter: "❄️ Winter Season",
+  f1: "🏁 Lights Out",
 };
 
 export type StickerItem = { label: string; color: string; inRole: boolean };

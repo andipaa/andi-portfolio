@@ -424,6 +424,39 @@ body {
   --shadow-soft: rgba(4,30,48,.55);
 }
 
+[data-theme="f1"] {
+  --bg: #0b0b0f;
+  --surface: #17171d;
+  --card: #1f1f27;
+  --ink: #ffffff;
+  --muted: #d4d4d8;
+  --line: #000000;
+  --accent: #e10600;
+  --accent-ink: #ffffff;
+  --accent-deep: #ff4d42;
+  --kicker: #ff4d42;
+  --dark: #000000;
+  --dark-ink: #ffffff;
+  --contact-bg: #e10600;
+  --contact-ink: #ffffff;
+  --contact-muted: #fecaca;
+  --pill-bg: #e10600;
+  --pill-ink: #ffffff;
+  --dock-bg: #000000;
+  --dock-ink: #ffffff;
+  --badge-bg: #e10600;
+  --badge-ink: #ffffff;
+  --logo-bg: #e10600;
+  --logo-ink: #ffffff;
+  --name: #e10600;
+  --name-stroke: #000000;
+  --terminal-bg: #000000;
+  --profile-card: #ffffff;
+  --profile-ink: #0b0b0f;
+  --profile-muted: #52525b;
+  --shadow-soft: rgba(0,0,0,.65);
+}
+
 .hero-bg {
   background:
     radial-gradient(720px 460px at 88% 8%, rgba(190, 242, 100, 0.55), transparent 62%),
@@ -508,6 +541,14 @@ body {
     linear-gradient(180deg,#082f49,#0c4a6e 60%,#041e30);
 }
 
+[data-theme="f1"] .hero-bg {
+  background:
+    repeating-conic-gradient(#ffffff 0% 25%, #0b0b0f 0% 50%) 0 100% / 44px 44px repeat-x,
+    radial-gradient(720px 460px at 88% 8%, rgba(225,6,0,.45), transparent 62%),
+    radial-gradient(620px 500px at 8% 96%, rgba(225,6,0,.28), transparent 60%),
+    linear-gradient(180deg,#0b0b0f,#17171d 60%,#000000);
+}
+
 .hero-dots::before {
   content: "";
   position: absolute;
@@ -526,7 +567,8 @@ body {
 [data-theme="adha"] .hero-dots::before,
 [data-theme="halloween"] .hero-dots::before,
 [data-theme="autumn"] .hero-dots::before,
-[data-theme="winter"] .hero-dots::before {
+[data-theme="winter"] .hero-dots::before,
+[data-theme="f1"] .hero-dots::before {
   background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.3px);
   opacity: 0.35;
 }

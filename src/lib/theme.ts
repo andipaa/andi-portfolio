@@ -13,6 +13,7 @@ export const THEME_LABELS: Record<ThemeName, string> = {
   summer: "Summer",
   autumn: "Autumn",
   winter: "Winter",
+  f1: "F1",
 };
 
 function jakartaParts(date: Date): { year: number; month: number; day: number } {
@@ -68,7 +69,7 @@ export function effectiveTheme(setting: ThemeSetting, date: Date = new Date()): 
 export function parseThemeSetting(value: unknown): ThemeSetting {
   const valid: ThemeSetting[] = [
     "auto", "default", "natal", "ramadan", "lebaran", "valentine", "agustus",
-    "adha", "halloween", "spring", "summer", "autumn", "winter",
+    "adha", "halloween", "spring", "summer", "autumn", "winter", "f1",
   ];
   return valid.includes(value as ThemeSetting) ? (value as ThemeSetting) : "default";
 }
