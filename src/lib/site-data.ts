@@ -113,6 +113,8 @@ export const getSiteData = cache(async function getSiteData(): Promise<{ content
         panelTitle: str(row.panel_title, fallbackContent.panelTitle),
         heroKicker: str(row.hero_kicker, fallbackContent.heroKicker),
         heroSubcopy: str(row.hero_subcopy, fallbackContent.heroSubcopy),
+        workHeading: str(row.work_heading, fallbackContent.workHeading),
+        projectLabel: str(row.project_label, fallbackContent.projectLabel),
         stickers: normalizeStickers(row.stickers),
         aboutName: str(row.about_name, fallbackContent.aboutName),
         aboutText: str(row.about_text, fallbackContent.aboutText),

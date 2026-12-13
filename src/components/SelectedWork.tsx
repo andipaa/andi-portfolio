@@ -4,7 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { PAGE_SIZE, projects as fallbackProjects, type Project } from "@/data/projects";
 import Reveal from "@/components/Reveal";
 
-export default function SelectedWork({ projects }: { projects?: Project[] }) {
+export default function SelectedWork({
+  projects,
+  workHeading = "Katalog karya.",
+  projectLabel = "Proyek",
+}: {
+  projects?: Project[];
+  workHeading?: string;
+  projectLabel?: string;
+}) {
   const list = projects ?? fallbackProjects; // kosong dari DB dihormati
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -74,7 +82,7 @@ export default function SelectedWork({ projects }: { projects?: Project[] }) {
               01 — SELECTED WORK
             </p>
             <h2 className="mt-2 font-display text-6xl font-extrabold uppercase leading-[0.95] sm:text-7xl">
-              Katalog karya.
+              {workHeading}
             </h2>
           </div>
           <p className="rounded-full bg-[var(--pill-bg)] px-4 py-2.5 font-mono text-xs font-bold text-[var(--pill-ink)]">
@@ -190,8 +198,9 @@ export default function SelectedWork({ projects }: { projects?: Project[] }) {
             className="pop-in max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-[18px] border-2 border-[var(--line)] bg-[var(--surface)] p-6 shadow-[8px_8px_0_var(--line)] sm:p-8"
           >
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-              <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[var(--kicker)]">
-                PROYEK {selected + 1} / {list.length}
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--kicker)]">
+                {projectLabel.trim() ? `${projectLabel.trim()} ` : ""}
+                {selected + 1} / {list.length}
               </p>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => move(-1)} className="rounded-full border-2 border-[var(--line)] bg-[var(--card)] px-4 py-2.5 font-mono text-xs font-bold shadow-[3px_3px_0_var(--line)] transition hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]">

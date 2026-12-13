@@ -44,6 +44,8 @@ export type SiteContent = {
   panelTitle: string;
   heroKicker: string;
   heroSubcopy: string;
+  workHeading: string;
+  projectLabel: string;
   stickers: StickerItem[];
   aboutName: string;
   aboutText: string;
@@ -77,6 +79,8 @@ export const fallbackContent: SiteContent = {
   heroKicker: "PORTFOLIO — WEB DEVELOPMENT",
   heroSubcopy:
     "Senang membangun aplikasi web dan mengeksplorasi teknologi AI buat menyelesaikan masalah nyata.",
+  workHeading: "Katalog karya.",
+  projectLabel: "Proyek",
   stickers: [
     { label: "Laravel", color: "bg-[#fde68a]", inRole: true },
     { label: "Next.js", color: "bg-[#99f6e4]", inRole: true },

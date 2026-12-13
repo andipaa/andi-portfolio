@@ -462,6 +462,8 @@ export default function AdminPage() {
         panelTitle: row.panel_title ?? "Panel — Andi_",
         heroKicker: row.hero_kicker ?? "PORTFOLIO — WEB DEVELOPMENT",
         heroSubcopy: row.hero_subcopy ?? "",
+        workHeading: row.work_heading ?? fallbackContent.workHeading,
+        projectLabel: row.project_label ?? fallbackContent.projectLabel,
         stickers: Array.isArray(row.stickers) ? row.stickers : [],
         aboutName: row.about_name ?? "",
         aboutText: row.about_text ?? "",
@@ -1043,7 +1045,43 @@ export default function AdminPage() {
             {tab === "Karya" && (
               <section className={cardCls}>
                 <h2 className="font-display text-4xl font-extrabold uppercase">Karya</h2>
-                <div className="mt-4 grid gap-2">
+                <div data-save-scope className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <Field label="JUDUL SECTION KARYA">
+                    <input
+                      value={content.workHeading}
+                      onChange={(e) => setContent((c) => ({ ...c, workHeading: e.target.value }))}
+                      className={inputCls}
+                      placeholder="Katalog karya."
+                    />
+                  </Field>
+                  <Field label="LABEL POPUP (DIIKUTI NOMOR / TOTAL)">
+                    <input
+                      value={content.projectLabel}
+                      onChange={(e) => setContent((c) => ({ ...c, projectLabel: e.target.value }))}
+                      className={inputCls}
+                      placeholder="Proyek"
+                    />
+                  </Field>
+                  <div className="sm:col-span-2">
+                    <button
+                      type="button"
+                      disabled={busy}
+                      className={btnCls}
+                      onClick={() =>
+                        saveContent(
+                          {
+                            work_heading: content.workHeading,
+                            project_label: content.projectLabel,
+                          },
+                          "Label karya tersimpan.",
+                        )
+                      }
+                    >
+                      Simpan label karya
+                    </button>
+                  </div>
+                </div>
+                <div className="mt-6 grid gap-2">
                   {projects.map((project, i) => (
                     <div
                       key={project.id}

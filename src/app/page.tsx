@@ -297,7 +297,11 @@ export default async function Home() {
         </div>
       </section>
 
-      <SelectedWork projects={projects} />
+      <SelectedWork
+        projects={projects}
+        workHeading={content.workHeading}
+        projectLabel={content.projectLabel}
+      />
 
       <section id="about" className="border-t-2 border-[var(--line)] bg-[var(--dark)] px-5 py-14 text-[var(--dark-ink)] sm:px-8 lg:px-14">
         <div className="mx-auto max-w-6xl">
