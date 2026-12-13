@@ -173,7 +173,7 @@ export default async function Home() {
 
   return (
     <main data-theme={content.effectiveTheme} className="overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
-      <section className="hero-bg hero-dots relative flex min-h-svh flex-col overflow-hidden px-5 pb-28 pt-6 sm:px-8 lg:px-14">
+      <section id="top" className="hero-bg hero-dots relative flex min-h-svh flex-col overflow-hidden px-5 pb-28 pt-6 sm:px-8 lg:px-14">
         {content.effectiveTheme === "natal" && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] overflow-hidden">
             {SNOW.map((flake, i) => (
@@ -280,7 +280,7 @@ export default async function Home() {
         <DraggableBadge text={content.badgeTexts[content.effectiveTheme]} />
         <DraggableStickers stickers={content.stickers} />
 
-        <div id="top" className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center py-10">
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center py-10">
           <p className="rise rise-1 font-mono text-xs font-bold tracking-[0.18em] text-[var(--kicker)]">
             {content.heroKicker}
           </p>

@@ -73,6 +73,17 @@ export default function FloatingDock({ labels }: { labels?: DockLabels }) {
 
       <a
         href="#top"
+        onClick={(event) => {
+          event.preventDefault();
+          const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+          window.history.replaceState(null, "", "#top");
+        }}
         aria-label="Kembali ke home"
         title="Home"
         aria-current={active === "home" ? "true" : undefined}
