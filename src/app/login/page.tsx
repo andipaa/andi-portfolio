@@ -384,6 +384,12 @@ export default function AdminPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [tab, setTab] = useState<Tab>("Sticker");
   const [content, setContent] = useState<SiteContent>(fallbackContent);
+  // Draft skills disimpan sebagai teks mentah per topik selama mengetik.
+  // Parsing koma hanya saat simpan, supaya nilai input tidak di-join ulang
+  // tiap ketik dan kursor tidak lompat.
+  const [skillDrafts, setSkillDrafts] = useState<[string, string][]>(() =>
+    Object.entries(fallbackContent.skills).map(([topic, items]): [string, string] => [topic, items.join(", ")]),
+  );
   const [projects, setProjects] = useState<ProjectRow[]>([]);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -477,6 +483,12 @@ export default function AdminPage() {
         footerText: row.footer_text ?? "",
         dockLabels: { ...fallbackContent.dockLabels, ...(row.dock_labels ?? {}) },
       });
+      setSkillDrafts(
+        Object.entries((row.skills ?? {}) as Record<string, string[]>).map(([topic, items]) => [
+          topic,
+          (Array.isArray(items) ? items : []).join(", "),
+        ]),
+      );
     }
     if (Array.isArray(projectsRes.data)) setProjects(projectsRes.data as ProjectRow[]);
   }, []);
@@ -804,8 +816,6 @@ export default function AdminPage() {
     parts[index] = value;
     setContent((c) => ({ ...c, footerText: parts.join("|") }));
   };
-
-  const skillEntries = Object.entries(content.skills);
 
   const handleEnterSave = (e: React.KeyboardEvent) => {
     if (e.key !== "Enter") return;
@@ -1383,25 +1393,25 @@ export default function AdminPage() {
 
                 <h3 className="mt-7 font-display text-3xl font-extrabold uppercase">Keahlian per topik</h3>
                 <div className="mt-4 grid gap-3">
-                  {skillEntries.map(([topic, items], i) => (
+                  {skillDrafts.map(([topic, itemsText], i) => (
                     <div key={i} className="grid gap-2 sm:grid-cols-[1fr_1.6fr_auto]">
                       <input
                         value={topic}
                         aria-label="Nama topik"
                         onChange={(e) => {
-                          const entries = [...skillEntries];
-                          entries[i] = [e.target.value, items];
-                          setContent((c) => ({ ...c, skills: Object.fromEntries(entries) }));
+                          const entries = [...skillDrafts];
+                          entries[i] = [e.target.value, itemsText];
+                          setSkillDrafts(entries);
                         }}
                         className={`${inputCls} font-mono text-sm`}
                       />
                       <input
-                        value={items.join(", ")}
+                        value={itemsText}
                         aria-label="Isi keahlian, pisah koma"
                         onChange={(e) => {
-                          const entries = [...skillEntries];
-                          entries[i] = [topic, e.target.value.split(",").map((s) => s.replace(/^ /, ""))];
-                          setContent((c) => ({ ...c, skills: Object.fromEntries(entries) }));
+                          const entries = [...skillDrafts];
+                          entries[i] = [topic, e.target.value];
+                          setSkillDrafts(entries);
                         }}
                         className={inputCls}
                         placeholder="Laravel, PHP, Next.js"
@@ -1409,10 +1419,7 @@ export default function AdminPage() {
                       <button
                         type="button"
                         className={ghostBtnCls}
-                        onClick={() => {
-                          const entries = skillEntries.filter((_, j) => j !== i);
-                          setContent((c) => ({ ...c, skills: Object.fromEntries(entries) }));
-                        }}
+                        onClick={() => setSkillDrafts(skillDrafts.filter((_, j) => j !== i))}
                       >
                         Hapus
                       </button>
@@ -1423,9 +1430,7 @@ export default function AdminPage() {
                   <button
                     type="button"
                     className={ghostBtnCls}
-                    onClick={() =>
-                      setContent((c) => ({ ...c, skills: { ...c.skills, [`topik-${skillEntries.length + 1}`]: [] } }))
-                    }
+                    onClick={() => setSkillDrafts([...skillDrafts, [`topik-${skillDrafts.length + 1}`, ""]])}
                   >
                     + Tambah topik
                   </button>
@@ -1433,19 +1438,19 @@ export default function AdminPage() {
                     type="button"
                     disabled={busy}
                     className={btnCls}
-                    onClick={() =>
-                      saveContent(
-                        {
-                          skills: Object.fromEntries(
-                            Object.entries(content.skills).map(([k, v]) => [
-                              k.trim(),
-                              v.map((x) => x.trim()).filter(Boolean),
-                            ]),
-                          ),
-                        },
-                        "Skills tersimpan.",
-                      )
-                    }
+                    onClick={async () => {
+                      const cleaned: [string, string[]][] = skillDrafts
+                        .map(([topic, itemsText]): [string, string[]] => [
+                          topic.trim(),
+                          itemsText.split(",").map((x) => x.trim()).filter(Boolean),
+                        ])
+                        .filter(([topic]) => topic);
+                      const skills = Object.fromEntries(cleaned);
+                      if (await saveContent({ skills }, "Skills tersimpan.")) {
+                        setContent((c) => ({ ...c, skills }));
+                        setSkillDrafts(cleaned.map(([topic, items]) => [topic, items.join(", ")]));
+                      }
+                    }}
                   >
                     Simpan skills
                   </button>
